@@ -10,7 +10,7 @@
 
 # configure
 SLUG     = '•'
-TEMPLATE = 'tei-template.xml'
+TEMPLATE = 'template-tei.xml'
 
 # require
 from re  import sub

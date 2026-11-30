@@ -149,11 +149,11 @@ class Cacher :
 			with open( cwd/RRAGCACHE/CACHEDTYPE, 'w' ) as handle : handle.write( content )
 
 
-class Matcher : 
+class Fulltexter : 
 
 	def __init__( self ) : return( None )
 
-	def match( self, carrel, query ) :
+	def search( self, carrel, query ) :
 			
 		# configure
 		LIMIT    = 128

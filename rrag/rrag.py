@@ -10,6 +10,7 @@
 # June     11, 2026 - added reformat
 # November 13, 2026 - added match
 # November 14, 2026 - hard-coded personas and lengths; calling it version 0.0.2
+# November 30, 2026 - renaming things
 
 
 # configure
@@ -21,7 +22,7 @@ LENGTHS  = [ 'a single word', 'two words', 'four words', 'a single sentence', 't
 # require
 from json    import dumps
 from pathlib import Path
-from rrag    import Searcher, Citations, Cacher, Summarizer, Settings, Elaborate, Reformatter, Matcher, Hybridizer
+from rrag    import Searcher, Citations, Cacher, Summarizer, Settings, Elaborate, Reformatter, Fulltexter, Hybridizer
 import click
 import rdr
 
@@ -34,7 +35,7 @@ def fulltext( carrel, query ) :
 	'''Fulltext search <carrel> with <query>'''
 
 	# search; results get cached
-	results = Matcher().match( carrel, query )
+	results = Fulltexter().search( carrel, query )
 
 	# get sentences, format, and done
 	sentences = Citations().to_sentences()
@@ -166,10 +167,10 @@ def reformat() :
 
 # elaborate
 @click.command()
-@click.argument( 'question' )
-def elaborate( question ) : 
-	'''Apply <question/command> to search results'''
-	click.echo( Elaborate().elaborate( question ) )
+@click.argument( 'prompt' )
+def elaborate( prompt ) : 
+	'''Apply <prompt> to search results'''
+	click.echo( Elaborate().elaborate( prompt ) )
 
 
 # get settings
