@@ -26,11 +26,11 @@ import click
 import rdr
 
 
-# match
+# fulltext search
 @click.command()
 @click.argument( 'carrel' )
 @click.option( '--query',   '-q', default='love' )
-def match( carrel, query ) : 
+def fulltext( carrel, query ) : 
 	'''Fulltext search <carrel> with <query>'''
 
 	# search; results get cached
@@ -58,14 +58,14 @@ def hybrid( carrel, query ) :
 	click.echo( paragraph )
 
 
-# search
+# semantic search
 @click.command()
 @click.argument( 'carrel' )
 @click.option( '--type',    '-t', default='simple', type=click.Choice( [ 'simple', 'keywords', 'unigrams', 'bigrams', 'nouns', 'semantics', 'lexicon' ] ) )
 @click.option( '--query',   '-q', default='love' )
 @click.option( '--depth',   '-d', default=1 )
 @click.option( '--breadth', '-b', default=8 )
-def search( carrel, type, query, depth, breadth ) :
+def semantic( carrel, type, query, depth, breadth ) :
 	'''Semantic search <carrel> with <query>'''
 	
 	if type == 'lexicon' :
@@ -230,10 +230,10 @@ def rrag(): pass
 rrag.add_command(cite)
 rrag.add_command(elaborate)
 rrag.add_command(get)
-rrag.add_command(match)
+rrag.add_command(fulltext)
 rrag.add_command(reformat)
 rrag.add_command(review)
-rrag.add_command(search)
+rrag.add_command(semantic)
 rrag.add_command(hybrid)
 rrag.add_command(set)
 rrag.add_command(summarize)
