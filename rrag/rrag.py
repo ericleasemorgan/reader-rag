@@ -66,7 +66,7 @@ def hybrid( carrel, query ) :
 @click.option( '--query',   '-q', default='love' )
 @click.option( '--depth',   '-d', default=1 )
 @click.option( '--breadth', '-b', default=8 )
-def semantic( carrel, type, query, depth, breadth ) :
+def semantics( carrel, type, query, depth, breadth ) :
 	'''Semantic search <carrel> with <query>'''
 	
 	if type == 'lexicon' :
@@ -234,7 +234,7 @@ rrag.add_command(get)
 rrag.add_command(fulltext)
 rrag.add_command(reformat)
 rrag.add_command(review)
-rrag.add_command(semantic)
+rrag.add_command(semantics)
 rrag.add_command(hybrid)
 rrag.add_command(set)
 rrag.add_command(summarize)
