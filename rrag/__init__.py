@@ -298,7 +298,7 @@ class Hybridizer :
 			return( items )
 
 
-class Searcher :
+class Semantics :
 
     def __init__( self ) :
         self.query = None

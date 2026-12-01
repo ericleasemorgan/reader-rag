@@ -22,7 +22,7 @@ LENGTHS  = [ 'a single word', 'two words', 'four words', 'a single sentence', 't
 # require
 from json    import dumps
 from pathlib import Path
-from rrag    import Searcher, Citations, Cacher, Summarizer, Settings, Elaborate, Reformatter, Fulltexter, Hybridizer
+from rrag    import Semantics, Citations, Cacher, Summarizer, Settings, Elaborate, Reformatter, Fulltexter, Hybridizer
 import click
 import rdr
 
@@ -62,12 +62,30 @@ def hybrid( carrel, query ) :
 # semantic search
 @click.command()
 @click.argument( 'carrel' )
-@click.option( '--type',    '-t', default='simple', type=click.Choice( [ 'simple', 'keywords', 'unigrams', 'bigrams', 'nouns', 'semantics', 'lexicon' ] ) )
+@click.option( '--type',    '-t', default='simple', type=click.Choice( [ 'simple', 'keywords', 'unigrams', 'bigrams', 'nouns', 'lexicon', 'similarities' ] ) )
 @click.option( '--query',   '-q', default='love' )
-@click.option( '--depth',   '-d', default=1 )
-@click.option( '--breadth', '-b', default=8 )
-def semantics( carrel, type, query, depth, breadth ) :
+@click.option( '--depth',   '-b', default=8 )
+def semantics( carrel, type, query, depth ) :
 	'''Semantic search <carrel> with <query>'''
+	
+	if type == 'keywords' :
+	
+		keywords = rdr.keywords( carrel, count=True ).splitlines()[ :depth ]
+		keywords = [ keyword.split( '\t' )[ 0 ] for keyword in keywords ]
+		query    = ' '.join( keywords )
+	
+	if type == 'unigrams' :
+	
+		unigrams = rdr.ngrams( carrel, size=1, count=True ).splitlines()[ :depth ]
+		unigrams = [ unigram.split( '\t' )[ 0 ] for unigram in unigrams ]
+		query    = ' '.join( unigrams )
+	
+	if type == 'bigrams' :
+	
+		bigrams = rdr.ngrams( carrel, size=2, count=True ).splitlines()[ :depth ]
+		bigrams = [ ' '.join( bigram.split( '\t' )[ :2 ] ) for bigram in bigrams ]
+		query    = ' '.join( bigrams )
+		query    = query.replace( '\t', ' ' )
 	
 	if type == 'lexicon' :
 	
@@ -77,29 +95,11 @@ def semantics( carrel, type, query, depth, breadth ) :
 	
 	if type == 'nouns' :
 	
-		nouns = rdr.pos( carrel, select='words', like='N', count=True, normalize=True ).splitlines()[ :breadth ]
+		nouns = rdr.pos( carrel, select='words', like='N', count=True, normalize=True ).splitlines()[ :depth ]
 		nouns = [ noun.split( '\t' )[ 0 ] for noun in nouns ]
 		query = ' '.join( nouns )
 	
-	if type == 'keywords' :
-	
-		keywords = rdr.keywords( carrel, count=True ).splitlines()[ :breadth ]
-		keywords = [ keyword.split( '\t' )[ 0 ] for keyword in keywords ]
-		query    = ' '.join( keywords )
-	
-	if type == 'unigrams' :
-	
-		unigrams = rdr.ngrams( carrel, size=1, count=True ).splitlines()[ :breadth ]
-		unigrams = [ unigram.split( '\t' )[ 0 ] for unigram in unigrams ]
-		query    = ' '.join( unigrams )
-	
-	if type == 'bigrams' :
-	
-		bigrams = rdr.ngrams( carrel, size=2, count=True ).splitlines()[ :breadth ]
-		bigrams = [ bigram.split( '\t' )[ 0 ] for bigram in bigrams ]
-		query    = ' '.join( bigrams )
-	
-	if type == 'semantics' :
+	if type == 'similarities' :
 	
 		if ' ' in query :
 		
@@ -107,7 +107,7 @@ def semantics( carrel, type, query, depth, breadth ) :
 			
 			for word in query.split() :
 				
-				semantics = rdr.word2vec( carrel, type='similarity', query=word, topn=breadth ).splitlines()
+				semantics = rdr.word2vec( carrel, type='similarity', query=word, topn=depth ).splitlines()
 				semantics = [ semantic.split( '\t' )[ 0 ] for semantic in semantics ]
 				semantics.append( word )
 				words = words + ' '.join( semantics )
@@ -116,13 +116,13 @@ def semantics( carrel, type, query, depth, breadth ) :
 			
 		else :
 		
-			semantics = rdr.word2vec( carrel, type='similarity', query=query, topn=breadth ).splitlines()
+			semantics = rdr.word2vec( carrel, type='similarity', query=query, topn=depth ).splitlines()
 			semantics = [ semantic.split( '\t' )[ 0 ] for semantic in semantics ]
 			semantics.append( query )
 			query     = ' '.join( semantics )
 		
 	# search; results get cached
-	results = Searcher().search( carrel, query )
+	results = Semantics().search( carrel, query )
 
 	# get sentences, format, and done
 	sentences = Citations().to_sentences()
