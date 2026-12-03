@@ -1,17 +1,22 @@
 [project]
 name = "rrag"
 version = "0.0.3"
-description = "A retieval-augmented generation (RAG) system applied against Distant Reader study carrels"
+description = "A retrieval-augmented generation (RAG) system applied against Distant Reader study carrels"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "GPL-3.0-or-later" }
+authors = [
+    { name = "Eric Lease Morgan", email = "eric_morgan@infomotions.com" }
+]
 dependencies = [
+	"natsort",
 	"numpy",
 	"ollama",
 	"pandas",
-	"pathlib",
 	"platformdirs",
 	"scikit-learn",
 	"scipy",
 	"sqlite_vec",
-	"typing",
     "click",
 ]
 
