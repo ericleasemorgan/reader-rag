@@ -7,7 +7,7 @@
 # June     11, 2026 - added bunches o' stuff in previous days; made Reformatter work
 # November 17, 2026 - adjusted search to use a threshold as well as VEC_DISTANCE_COSINE
 # November 20, 2026 - adjusting search some more; Happy birthday to me!
-
+# December  3, 2026 - move cache to a more standard location
 
 # configure prompts
 PROMPTELABORATE = 'Answer the question "%s", and use only the following as the source of the answer: %s'
@@ -34,17 +34,14 @@ LENGTHS         = 'lengths.txt'
 PERSONAS        = 'personas.txt'
 LIBRARY         = 'localLibrary'
 
-# other
-RRAGCACHE = 'cache'
-
 # require
 from json                     import load
 from math                     import exp
 from natsort                  import natsorted
 from ollama                   import embed, generate
-from os.path                  import dirname
 from pandas                   import DataFrame, read_csv, read_sql_query
 from pathlib                  import Path
+from platformdirs             import user_cache_dir
 from rdr                      import configuration, ETC
 from scipy.signal             import argrelextrema
 from sklearn.metrics.pairwise import cosine_similarity
@@ -54,9 +51,10 @@ from typing                   import List
 import numpy                  as     np
 from struct                   import pack
 
-# initialize
-cwd     = Path( dirname( __file__ ) )
-library = configuration ( LIBRARY )
+# initialize standard cross-platform cache directory and library
+RRAGCACHE = Path( user_cache_dir( "rrag", "Infomotions" ) )
+RRAGCACHE.mkdir( parents=True, exist_ok=True )
+library   = configuration ( LIBRARY )
 
 
 class Settings :
@@ -66,30 +64,30 @@ class Settings :
 	def set( self, type, value ) :
 	
 		if type == 'persona' :
-			with open( cwd/RRAGCACHE/CACHEDPERSONA, 'w' ) as handle : handle.write( value )
+			with open( RRAGCACHE/CACHEDPERSONA, 'w' ) as handle : handle.write( value )
 
 		if type == 'length' :
-			with open( cwd/RRAGCACHE/CACHEDLENGTH, 'w' ) as handle : handle.write( value )
+			with open( RRAGCACHE/CACHEDLENGTH, 'w' ) as handle : handle.write( value )
 
 	def get( self, type ) :
 	
 		if type == 'persona' :
-			with open( cwd/RRAGCACHE/CACHEDPERSONA ) as handle : content = handle.read().rstrip()
+			with open( RRAGCACHE/CACHEDPERSONA ) as handle : content = handle.read().rstrip()
 		
 		elif type == 'length' :
-			with open( cwd/RRAGCACHE/CACHEDLENGTH ) as handle : content = handle.read().rstrip()
+			with open( RRAGCACHE/CACHEDLENGTH ) as handle : content = handle.read().rstrip()
 				
 		elif type == 'carrel' :
-			with open( cwd/RRAGCACHE/CACHEDCARREL ) as handle : content = handle.read()
+			with open( RRAGCACHE/CACHEDCARREL ) as handle : content = handle.read()
 				
 		elif type == 'type' :
-			with open( cwd/RRAGCACHE/CACHEDTYPE ) as handle : content = handle.read()
+			with open( RRAGCACHE/CACHEDTYPE ) as handle : content = handle.read()
 				
 		elif type == 'query' :
-			with open( cwd/RRAGCACHE/CACHEDQUERY ) as handle : content = handle.read()
+			with open( RRAGCACHE/CACHEDQUERY ) as handle : content = handle.read()
 				
 		elif type == 'results' :
-			content = read_csv( cwd/RRAGCACHE/CACHEDRESULTS )
+			content = read_csv( RRAGCACHE/CACHEDRESULTS )
 				
 		return( content )
 		
@@ -137,16 +135,16 @@ class Cacher :
 	def cache( self, type, content ) :
 	
 		if type == 'results' : 
-			with open( cwd/RRAGCACHE/CACHEDRESULTS, 'w' ) as handle : handle.write( content.to_csv( index = False ) )
+			with open( RRAGCACHE/CACHEDRESULTS, 'w' ) as handle : handle.write( content.to_csv( index = False ) )
 
 		elif type == 'carrel' : 
-			with open( cwd/RRAGCACHE/CACHEDCARREL, 'w' ) as handle : handle.write( content )
+			with open( RRAGCACHE/CACHEDCARREL, 'w' ) as handle : handle.write( content )
 
 		elif type == 'query' : 
-			with open( cwd/RRAGCACHE/CACHEDQUERY, 'w' ) as handle : handle.write( content )
+			with open( RRAGCACHE/CACHEDQUERY, 'w' ) as handle : handle.write( content )
 
 		elif type == 'type' : 
-			with open( cwd/RRAGCACHE/CACHEDTYPE, 'w' ) as handle : handle.write( content )
+			with open( RRAGCACHE/CACHEDTYPE, 'w' ) as handle : handle.write( content )
 
 
 class Fulltexter : 
@@ -172,7 +170,7 @@ class Fulltexter :
 		Cacher().cache( 'results', items)
 		Cacher().cache( 'carrel', carrel )
 		Cacher().cache( 'query', query )
-		Cacher().cache( 'type', 'match' )
+		Cacher().cache( 'type', 'fulltext' )
 		return( items )
 
 
@@ -360,7 +358,7 @@ class Semantics :
             Cacher().cache( 'results', items )
             Cacher().cache( 'carrel', carrel )
             Cacher().cache( 'query', self.query )
-            Cacher().cache( 'type', 'semantic' )
+            Cacher().cache( 'type', 'semantics' )
             return( items )
 
         # --- 3. RERANK IN PYTHON (exact cosine similarity) ---
@@ -687,5 +685,3 @@ class Reformatter :
 	def rev_sigmoid( self, x:float )->float :
 		''''Don't understand what this function does'''
 		return ( 1 / ( 1 + exp( 0.5*x ) ) )
-
-

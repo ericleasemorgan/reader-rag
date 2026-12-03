@@ -6,7 +6,7 @@
     tei2htm.xsl - transform TEI file to simple HTML file
 	
     Eric Lease Morgan (eric_morgan@infomotions.com)
-    August 18, 2005 - first cut
+    August 18, 2005   - first cut
     June   12, 2026   - tweaking for the Reader
 
 -->

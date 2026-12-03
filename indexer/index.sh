@@ -26,22 +26,23 @@ cd "$(dirname "$0")"
 if [[ $OPERATION == 'initialize' ]]; then
 
 	# create rudimentary XML filess
-	echo -e "\nStep #1 of 5: Transforming plain text to XML" >&2
+	echo -e "\nStep #1 of 4: Transforming plain text to XML" >&2
 	./txt2xml.sh $CARREL
 
 	# markup the sentences in them
-	echo -e "\nStep #2 of 5: Parsing XML into sentences" >&2
+	echo -e "\nStep #2 of 4: Parsing XML into sentences" >&2
 	./morphadorn.sh $CARREL
 
 	# transform the XML into HTML
-	echo -e "\nStep #3 of 5: Transforming XML into HTML" >&2
+	echo -e "\nStep #3 of 4: Transforming XML into HTML" >&2
 	./xml2htm.sh $CARREL
 
 	 # save the sentences to sets of CSV files
-	echo -e "\nStep #4 of 5: Extracting sentences and caching them to CSV files" >&2
+	echo -e "\nStep #4 of 4: Extracting sentences and caching them to CSV files" >&2
 	./sentences2csv.py $CARREL
 
-	echo -e "\nInitialization complete.\n" >&2
+	# done
+	echo -e "\nInitialization of $CARREL complete.\n" >&2
 	exit
 	
 fi
@@ -50,7 +51,7 @@ fi
 if [[ $OPERATION == 'fulltext' ]]; then
 
 	# vectororize (index) them
-	echo -e "\nFull text indexing sentences" >&2
+	echo -e "\nFull text indexing sentences from $CARREL" >&2
 	./fulltext-indexer.py $CARREL
 
 	# done
@@ -62,7 +63,7 @@ fi
 if [[ $OPERATION == 'semantics' ]]; then
 
 	# vectororize (index) them
-	echo -e "\nStep #4 of 6: Semantically indexing sentences" >&2
+	echo -e "\nSemantically indexing sentences" >&2
 	./vectorize.py $CARREL
 
 	# done

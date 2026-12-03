@@ -5,8 +5,8 @@
 # Eric Lease Morgan <eric_morgan@infomotions.com>
 # (c) Infomotions, LLC; distributed under a GNU Public License
 
-# June 12, 2026 - rooted in the TEI Toolbox of November 2018
-# [Date]        - parallelized execution using xargs
+# June     12, 2026 - rooted in the TEI Toolbox of November 2018
+# November     2026 - parallelized execution using xargs
 
 
 # configure
@@ -15,7 +15,7 @@ XML='xml'
 EXTENSION='htm'
 HTM='htm'
 XML2HTML='xml2html.xsl'
-MAX_JOBS=32  # number of parallel jobs to run concurrently
+MAX_JOBS=32
 
 # get input
 if [[ -z $1 ]]; then
@@ -31,7 +31,7 @@ LIBRARY=$(rdr get)
 rm -rf "$LIBRARY/$CARREL/$HTM"
 mkdir "$LIBRARY/$CARREL/$HTM"
 
-# get and process each xml file in parallel using xargs
+# get and process each xml file in parallel using xargs; kinda confusing 
 find "$LIBRARY/$CARREL/$XML" -name "$PATTERN" -print0 | \
 xargs -0 -P "$MAX_JOBS" -I {} bash -c '
     FILE="$1"

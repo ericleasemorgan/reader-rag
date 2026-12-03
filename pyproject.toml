@@ -7,11 +7,12 @@ dependencies = [
 	"ollama",
 	"pandas",
 	"pathlib",
+	"platformdirs",
 	"scikit-learn",
 	"scipy",
 	"sqlite_vec",
 	"typing",
-    "click"
+    "click",
 ]
 
 [build-system]

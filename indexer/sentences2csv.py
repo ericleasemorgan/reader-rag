@@ -28,7 +28,6 @@ from rdr                import configuration, TXT
 from shutil             import rmtree
 from sys                import stderr, argv, exit
 
-
 # given a file, output csv to the file system
 def file2cache( file, cache ):
 

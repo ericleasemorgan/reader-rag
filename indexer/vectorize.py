@@ -33,12 +33,11 @@ from typing     import List
 if len( argv ) != 2 : exit( 'Usage: ' + argv[ 0 ] + " <carrel>" )
 carrel = argv[ 1 ]
 
-# serializes a list of floats into a compact "raw bytes" format
-def serialize( vector: List[ float ] ) -> bytes :
-	return pack( "%sf" % len( vector ), *vector )
-
 # initialize
 database = configuration( LIBRARY )/carrel/ETC/DATABASE
+
+# serializes a list of floats into a compact "raw bytes" format
+def serialize( vector: List[ float ] ) -> bytes : return pack( "%sf" % len( vector ), *vector )
 
 # load database
 stderr.write( "Loading database\n" )
@@ -65,7 +64,7 @@ for i in tqdm( range( 0, len( records ), BATCH_SIZE ), desc="Vectorizing", unit=
 
 	# embed the entire batch in a single API call
 	try :
-		response  = embed( model=MODEL, input=sentences )
+		response   = embed( model=MODEL, input=sentences )
 		embeddings = response[ 'embeddings' ]
 
 	except ResponseError as e :
