@@ -9,6 +9,7 @@ authors = [
     { name = "Eric Lease Morgan", email = "eric_morgan@infomotions.com" }
 ]
 dependencies = [
+	"click",
 	"natsort",
 	"numpy",
 	"ollama",
@@ -17,7 +18,6 @@ dependencies = [
 	"scikit-learn",
 	"scipy",
 	"sqlite_vec",
-    "click",
 ]
 
 [build-system]
