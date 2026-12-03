@@ -15,4 +15,6 @@ if [[ -z $1 ]]; then
 fi
 PROMPT=$1
 
+# do the work and done
 clear; echo; rrag elaborate "$PROMPT" | fmt; echo
+exit

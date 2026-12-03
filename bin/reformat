@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# search - given a carrel and a few query words, search the carrel
+# reformat - use data science to "paragraphize" a search result
 
 # Eric Lease Morgan <eric_morgan@infomotions.com>
 # (c) Infomotions, LLC; distributed under a GNU Public License
@@ -10,6 +10,4 @@
 
 # search, reformat, and display
 rrag reformat | fmt | less
-
-# done
 exit

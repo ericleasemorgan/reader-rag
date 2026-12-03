@@ -7,6 +7,7 @@
 
 # November 21, 2026 - first cut
 # November 26, 2026 - tweaking with new search function
+# December  3, 2026 - tweaked output
 
 
 if [[ -z $1 ]]; then
@@ -23,11 +24,11 @@ QUERY=$( echo $KEYWORDS | sed "s/ / AND /" )
 KEYWORDS=$( echo $QUERY | sed "s/ AND / and /" )
 
 # find all the sentences containing the keywords
-rrag match $CARREL -q "$QUERY" > /dev/null
+rrag fulltext $CARREL -q "$QUERY" > /dev/null
 
 # do the work
 clear; echo
-echo -e "#$CARREL\nThe most signficiant keywords in the carrel named '$CARREL' are $KEYWORDS, and the carrel may be characterized as being about the following:" | fmt
+echo -e "$CARREL\n\nThe most signficiant keywords in the carrel named '$CARREL' are $KEYWORDS, and the carrel may be characterized as being about the following:" | fmt
 echo
 rrag summarize | fmt
 echo

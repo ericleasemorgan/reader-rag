@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# set-persona
+# persona - configure the type of person doing summarization or elaboration
 
 # Eric Lease Morgan <eric_morgan@infomotions.com>
 # (c) Infomotions, LLC; distributed under a GNU Public License
@@ -9,6 +9,4 @@
 
 # trivial
 clear; echo; rrag set persona
-
-# done
 exit

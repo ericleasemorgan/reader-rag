@@ -1,7 +1,16 @@
 #!/usr/bin/env bash
 
+# catalog - get a list of all the local study carrels and create a formated list of them
+
+# Eric Lease Morgan <eric_morgan@infomotions.com>
+# (c) Infomotions, LLC; distributed under a GNU Public License
+
+# December 3, 2026 - first documentation
+
+
+# do the work, output, and done
 clear; echo
 echo "This is a list of all the carrels in the catalog:" | fmt
 echo
 rdr catalog | tr '\n' ' ' | sed "s/ /; /g" | fmt; echo
-
+exit

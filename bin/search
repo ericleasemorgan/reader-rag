@@ -10,7 +10,7 @@
 
 
 if [[ -z $1 || -z $2 || -z $3 ]]; then
-	echo "Usage: $0 <type> <carrel> <query>" >&2
+	echo "Usage: $0 <fulltext|hybrid|semantics> <carrel> <query>" >&2
 	exit
 fi
 TYPE=$1
