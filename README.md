@@ -21,7 +21,7 @@ The system parses text documents into structured sentences, indexes them using b
 * Python 3.9 or higher
 * [Ollama](https://ollama.com/) installed and running locally (optional, but required for generation and semantic search features)
 * SQLite with extension loading enabled (for `sqlite-vec`)
-* **Distant Reader Study Carrels:** You must have previously created or downloaded Distant Reader study carrels available in your local library before these scripts and tools will work.
+* You must have previously created or downloaded Distant Reader study carrels available in your local library before these scripts and tools will work.
 
 ## Installation
 
