@@ -1,6 +1,6 @@
 # Reader RAG
 
-[The following is a "generated" description of reader-rag. Good enough for now. --ELM]
+[The following is a "generated" description of reader-rag. Good enough for now. See the blog posting as well, [https://distantreader.org/blog/reader-rag/](https://distantreader.org/blog/reader-rag/)  --ELM]
 
 Reader RAG is a suite of tools used to index and search Distant Reader study carrels at the sentence level. As such, it is an implementation of a technique called retrieval-augmented generation (RAG). Ironically, a large-language model is not required in order to use these tools, but it is highly desirable for semantic search and generation features.
 
@@ -174,4 +174,4 @@ The repository is divided into two main components:
 
 ---
 Eric Lease Morgan <eric_morgan@infomotions.com>  
-December 4, 2026
+December 16, 2026

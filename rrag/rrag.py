@@ -63,9 +63,9 @@ def hybrid( carrel, query ) :
 @click.command()
 @click.argument( 'carrel' )
 @click.option( '--type',    '-t', default='simple', type=click.Choice( [ 'simple', 'keywords', 'unigrams', 'bigrams', 'nouns', 'lexicon', 'similarities' ] ) )
+@click.option( '--depth',   '-d', default=8 )
 @click.option( '--query',   '-q', default='love' )
-@click.option( '--depth',   '-b', default=8 )
-def semantics( carrel, type, query, depth ) :
+def semantics( carrel, type, depth, query ) :
 	'''Semantic search <carrel> with <query>'''
 	
 	if type == 'keywords' :
